@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIM — Security Incident Mapping</title>
+<style>
+  :root{
+    --blue-900:#0b3d91;
+    --blue-700:#1f6feb;
+    --blue-100:#eaf1ff;
+    --white:#ffffff;
+    --gray:#5b6b82;
+    --danger:#d92d20;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:var(--white);color:#1a1a2e;}
+  header{background:var(--blue-900);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;}
+  header .logo{font-weight:700;font-size:1.3rem;letter-spacing:.5px;}
+  header .logo span{color:#a9c6ff;}
+  nav button{background:none;border:none;color:#fff;font-size:.95rem;margin-left:18px;cursor:pointer;padding:6px 10px;border-radius:6px;}
+  nav button:hover, nav button.active{background:var(--blue-700);}
+  main{max-width:960px;margin:0 auto;padding:28px 20px 60px;}
+  .hero{background:linear-gradient(135deg,var(--blue-900),var(--blue-700));color:#fff;padding:40px 30px;border-radius:14px;margin-bottom:28px;}
+  .hero h1{font-size:1.8rem;margin-bottom:10px;}
+  .hero p{color:#dce8ff;max-width:640px;line-height:1.5;}
+  .hero .cta{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;}
+  .btn{background:#fff;color:var(--blue-900);border:none;padding:10px 20px;border-radius:8px;font-weight:600;cursor:pointer;}
+  .btn.outline{background:transparent;color:#fff;border:1px solid #fff;}
+  .btn.danger{background:var(--danger);color:#fff;}
+  .card{background:var(--blue-100);border:1px solid #d7e4ff;border-radius:12px;padding:22px;margin-bottom:20px;}
+  h2{color:var(--blue-900);margin-bottom:14px;font-size:1.25rem;}
+  label{display:block;font-size:.85rem;font-weight:600;color:var(--blue-900);margin:12px 0 5px;}
+  input,select,textarea{width:100%;padding:10px;border:1px solid #c3d4f5;border-radius:8px;font-size:.9rem;background:#fff;}
+  textarea{resize:vertical;min-height:70px;}
+  .checkrow{display:flex;align-items:center;gap:8px;margin-top:14px;}
+  .checkrow input{width:auto;}
+  .submitbar{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;}
+  .section{display:none;}
+  .section.active{display:block;}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.87rem;}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #d7e4ff;}
+  th{background:var(--blue-900);color:#fff;}
+  tr:hover{background:#f4f8ff;}
+  .badge{padding:3px 9px;border-radius:20px;font-size:.75rem;font-weight:600;}
+  .badge.Submitted{background:#fff2cc;color:#8a6d00;}
+  .badge.Verified{background:#d7ecff;color:var(--blue-900);}
+  .badge.Escalated{background:#ffe0d7;color:#a13e12;}
+  .badge.Resolved{background:#d9f7e3;color:#0b6e2c;}
+  .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:10px;}
+  .stat{background:#fff;border:1px solid #d7e4ff;border-radius:10px;padding:16px;text-align:center;}
+  .stat .num{font-size:1.8rem;font-weight:700;color:var(--blue-900);}
+  .stat .lbl{font-size:.78rem;color:var(--gray);}
+  footer{text-align:center;padding:20px;color:var(--gray);font-size:.8rem;border-top:1px solid #eee;}
+  .empty{color:var(--gray);font-style:italic;padding:14px 0;}
+  select[multiple]{min-height:90px;}
+  .toast{position:fixed;bottom:20px;right:20px;background:var(--blue-900);color:#fff;padding:12px 18px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SIM<span>.</span> <span style="font-weight:400;font-size:.8rem;">Security Incident Mapping</span></div>
+  <nav>
+    <button data-tab="home" class="active">Home</button>
+    <button data-tab="report">Report</button>
+    <button data-tab="incidents">Incidents</button>
+    <button data-tab="dashboard">Dashboard</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="section active">
+    <div class="hero">
+      <h1>See something. Report it. Stay safe on campus.</h1>
+      <p>SIM lets students, villa mates, staff, and landlords report campus security incidents quickly — anonymously if needed — so security teams can respond faster and the community can stay informed.</p>
+      <div class="cta">
+        <button class="btn" onclick="switchTab('report')">Report an Incident</button>
+        <button class="btn danger" onclick="triggerSOS()">🚨 SOS Emergency</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Why SIM?</h2>
+      <div class="statgrid">
+        <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">Reports logged</div></div>
+        <div class="stat"><div class="num" id="statUnresolved">0</div><div class="lbl">Active cases</div></div>
+        <div class="stat"><div class="num">73%</div><div class="lbl">Incidents previously unreported*</div></div>
+        <div class="stat"><div class="num">&lt;3s</div><div class="lbl">Target submit time</div></div>
+      </div>
+      <p style="margin-top:12px;font-size:.78rem;color:var(--gray);">*Based on SIM community questionnaire (Google Form, n=15 sample)</p>
+    </div>
+  </section>
+
+  <!-- REPORT -->
+  <section id="report" class="section">
+    <div class="card">
+      <h2>Report a Security Incident</h2>
+      <form id="reportForm">
+        <label>Your Role</label>
+        <select id="role" required>
+          <option value="">Select role</option>
+          <option>Student (on-campus)</option>
+          <option>Student (off-campus)</option>
+          <option>Staff</option>
+          <option>Landlord</option>
+        </select>
+
+        <label>Incident Type</label>
+        <select id="type" required>
+          <option value="">Select type</option>
+          <option>Theft/Stealing</option>
+          <option>Stabbing/Assault</option>
+          <option>Rape/Sexual Assault</option>
+          <option>Murder</option>
+          <option>Cultism</option>
+          <option>Kidnapping</option>
+          <option>Other</option>
+        </select>
+
+        <label>Location</label>
+        <input id="location" placeholder="e.g. Behind Faculty of Science, Hostel B" required>
+
+        <label>Description</label>
+        <textarea id="description" placeholder="Briefly describe what happened..." required></textarea>
+
+        <label>Evidence (optional — photo/video filename)</label>
+        <input id="evidence" placeholder="e.g. photo1.jpg">
+
+        <div class="checkrow">
+          <input type="checkbox" id="anon">
+          <label style="margin:0;">Submit anonymously</label>
+        </div>
+
+        <div class="submitbar">
+          <button type="submit" class="btn" style="background:var(--blue-900);color:#fff;">Submit Report</button>
+          <button type="button" class="btn danger" onclick="triggerSOS()">🚨 Mark as Urgent / SOS</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- INCIDENTS -->
+  <section id="incidents" class="section">
+    <div class="card">
+      <h2>Reported Incidents</h2>
+      <div id="incidentTableWrap"><p class="empty">No incidents reported yet. Submit one from the Report tab.</p></div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="section">
+    <div class="card">
+      <h2>Admin / Security Dashboard</h2>
+      <div class="statgrid" id="dashStats"></div>
+      <h2 style="margin-top:20px;">Manage Report Status</h2>
+      <div id="dashTableWrap"><p class="empty">No incidents yet.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>SEN202 — SIM (Security Incident Mapping) prototype | Built for coursework demonstration | Data stored in-browser only</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+let incidents = [];
+let idCounter = 1;
+
+const tabs = document.querySelectorAll('nav button');
+tabs.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+function switchTab(name){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  tabs.forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+  if(name==='incidents') renderIncidents();
+  if(name==='dashboard') renderDashboard();
+}
+
+document.getElementById('reportForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const anon = document.getElementById('anon').checked;
+  const report = {
+    id: idCounter++,
+    role: anon ? 'Anonymous' : document.getElementById('role').value,
+    type: document.getElementById('type').value,
+    location: document.getElementById('location').value,
+    description: document.getElementById('description').value,
+    evidence: document.getElementById('evidence').value || '—',
+    anonymous: anon,
+    status: 'Submitted',
+    time: new Date().toLocaleString()
+  };
+  incidents.unshift(report);
+  this.reset();
+  showToast('Report submitted successfully. Reference #SIM-' + report.id);
+  switchTab('incidents');
+});
+
+function triggerSOS(){
+  const report = {
+    id: idCounter++,
+    role: 'Anonymous (SOS)',
+    type: 'URGENT — SOS Trigger',
+    location: 'Live location (simulated)',
+    description: 'Emergency SOS triggered by user — immediate attention required.',
+    evidence: '—',
+    anonymous: true,
+    status: 'Escalated',
+    time: new Date().toLocaleString()
+  };
+  incidents.unshift(report);
+  showToast('🚨 SOS sent to Campus Security — help is on the way.');
+  switchTab('incidents');
+}
+
+function renderIncidents(){
+  const wrap = document.getElementById('incidentTableWrap');
+  if(incidents.length===0){ wrap.innerHTML = '<p class="empty">No incidents reported yet. Submit one from the Report tab.</p>'; return; }
+  let html = '<table><tr><th>Ref</th><th>Type</th><th>Location</th><th>Reporter</th><th>Status</th><th>Time</th></tr>';
+  incidents.forEach(r=>{
+    html += `<tr><td>#SIM-${r.id}</td><td>${r.type}</td><td>${r.location}</td><td>${r.role}</td><td><span class="badge ${r.status}">${r.status}</span></td><td>${r.time}</td></tr>`;
+  });
+  html += '</table>';
+  wrap.innerHTML = html;
+  document.getElementById('statTotal').textContent = incidents.length;
+  document.getElementById('statUnresolved').textContent = incidents.filter(r=>r.status!=='Resolved').length;
+}
+
+function renderDashboard(){
+  const total = incidents.length;
+  const escalated = incidents.filter(r=>r.status==='Escalated').length;
+  const resolved = incidents.filter(r=>r.status==='Resolved').length;
+  const anon = incidents.filter(r=>r.anonymous).length;
+  document.getElementById('dashStats').innerHTML = `
+    <div class="stat"><div class="num">${total}</div><div class="lbl">Total Reports</div></div>
+    <div class="stat"><div class="num">${escalated}</div><div class="lbl">Escalated</div></div>
+    <div class="stat"><div class="num">${resolved}</div><div class="lbl">Resolved</div></div>
+    <div class="stat"><div class="num">${anon}</div><div class="lbl">Anonymous</div></div>
+  `;
+  const wrap = document.getElementById('dashTableWrap');
+  if(total===0){ wrap.innerHTML = '<p class="empty">No incidents yet.</p>'; return; }
+  let html = '<table><tr><th>Ref</th><th>Type</th><th>Status</th><th>Update</th></tr>';
+  incidents.forEach(r=>{
+    html += `<tr><td>#SIM-${r.id}</td><td>${r.type}</td><td><span class="badge ${r.status}">${r.status}</span></td>
+    <td>
+      <select onchange="updateStatus(${r.id}, this.value)">
+        <option ${r.status==='Submitted'?'selected':''}>Submitted</option>
+        <option ${r.status==='Verified'?'selected':''}>Verified</option>
+        <option ${r.status==='Escalated'?'selected':''}>Escalated</option>
+        <option ${r.status==='Resolved'?'selected':''}>Resolved</option>
+      </select>
+    </td></tr>`;
+  });
+  html += '</table>';
+  wrap.innerHTML = html;
+}
+
+function updateStatus(id, status){
+  const r = incidents.find(i=>i.id===id);
+  if(r){ r.status = status; renderDashboard(); renderIncidents(); }
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(()=>t.style.display='none', 3500);
+}
+</script>
+</body>
+</html>

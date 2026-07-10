@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="950" viewBox="0 0 1300 950" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1300" height="950" fill="#ffffff"/>
+  <text x="650" y="35" text-anchor="middle" font-size="24" font-weight="bold" fill="#0b3d91">Use Case Diagram — SIM (Security Incident Mapping)</text>
+
+  <!-- System boundary -->
+  <rect x="330" y="70" width="700" height="780" fill="#f2f7ff" stroke="#0b3d91" stroke-width="2" rx="8"/>
+  <text x="680" y="95" text-anchor="middle" font-size="16" font-weight="bold" fill="#0b3d91">SIM Web Platform</text>
+
+  <!-- Actors -->
+  <!-- Student/Villa mate -->
+  <g transform="translate(90,140)">
+    <circle cx="30" cy="20" r="14" fill="none" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="30" y1="34" x2="30" y2="75" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="5" y1="50" x2="55" y2="50" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="30" y1="75" x2="10" y2="105" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="30" y1="75" x2="50" y2="105" stroke="#1f6feb" stroke-width="2"/>
+    <text x="30" y="125" text-anchor="middle" font-size="13" font-weight="bold">Student /</text>
+    <text x="30" y="140" text-anchor="middle" font-size="13" font-weight="bold">Villa Mate</text>
+  </g>
+
+  <!-- Landlord -->
+  <g transform="translate(90,400)">
+    <circle cx="30" cy="20" r="14" fill="none" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="30" y1="34" x2="30" y2="75" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="5" y1="50" x2="55" y2="50" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="30" y1="75" x2="10" y2="105" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="30" y1="75" x2="50" y2="105" stroke="#1f6feb" stroke-width="2"/>
+    <text x="30" y="125" text-anchor="middle" font-size="13" font-weight="bold">Landlord</text>
+  </g>
+
+  <!-- Campus Security Officer -->
+  <g transform="translate(1100,180)">
+    <circle cx="30" cy="20" r="14" fill="none" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="30" y1="34" x2="30" y2="75" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="5" y1="50" x2="55" y2="50" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="30" y1="75" x2="10" y2="105" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="30" y1="75" x2="50" y2="105" stroke="#1f6feb" stroke-width="2"/>
+    <text x="30" y="125" text-anchor="middle" font-size="13" font-weight="bold">Campus Security</text>
+    <text x="30" y="140" text-anchor="middle" font-size="13" font-weight="bold">Officer</text>
+  </g>
+
+  <!-- Admin -->
+  <g transform="translate(1100,480)">
+    <circle cx="30" cy="20" r="14" fill="none" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="30" y1="34" x2="30" y2="75" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="5" y1="50" x2="55" y2="50" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="30" y1="75" x2="10" y2="105" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="30" y1="75" x2="50" y2="105" stroke="#1f6feb" stroke-width="2"/>
+    <text x="30" y="125" text-anchor="middle" font-size="13" font-weight="bold">System Admin</text>
+  </g>
+
+  <!-- Police (external) -->
+  <g transform="translate(1100,750)">
+    <circle cx="30" cy="20" r="14" fill="none" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="30" y1="34" x2="30" y2="75" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="5" y1="50" x2="55" y2="50" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="30" y1="75" x2="10" y2="105" stroke="#1f6feb" stroke-width="2"/>
+    <line x1="30" y1="75" x2="50" y2="105" stroke="#1f6feb" stroke-width="2"/>
+    <text x="30" y="125" text-anchor="middle" font-size="13" font-weight="bold">Local Police</text>
+    <text x="30" y="140" text-anchor="middle" font-size="13" font-weight="bold">(external)</text>
+  </g>
+
+  <!-- Use case ellipses -->
+  <ellipse cx="530" cy="140" rx="120" ry="34" fill="#ffffff" stroke="#0b3d91" stroke-width="2"/>
+  <text x="530" y="135" text-anchor="middle" font-size="13">Register / Login</text>
+  <text x="530" y="150" text-anchor="middle" font-size="13">(role-based)</text>
+
+  <ellipse cx="530" cy="230" rx="130" ry="36" fill="#ffffff" stroke="#0b3d91" stroke-width="2"/>
+  <text x="530" y="225" text-anchor="middle" font-size="13">Report Incident</text>
+  <text x="530" y="242" text-anchor="middle" font-size="11">(with location + evidence)</text>
+
+  <ellipse cx="530" cy="320" rx="120" ry="32" fill="#ffffff" stroke="#0b3d91" stroke-width="2"/>
+  <text x="530" y="325" text-anchor="middle" font-size="13">Report Anonymously</text>
+
+  <ellipse cx="530" cy="405" rx="110" ry="32" fill="#ffffff" stroke="#0b3d91" stroke-width="2"/>
+  <text x="530" y="410" text-anchor="middle" font-size="13">Trigger SOS Alert</text>
+
+  <ellipse cx="530" cy="490" rx="120" ry="32" fill="#ffffff" stroke="#0b3d91" stroke-width="2"/>
+  <text x="530" y="495" text-anchor="middle" font-size="13">View Incident Map</text>
+
+  <ellipse cx="800" cy="150" rx="120" ry="32" fill="#ffffff" stroke="#0b3d91" stroke-width="2"/>
+  <text x="800" y="155" text-anchor="middle" font-size="13">Verify Incident Report</text>
+
+  <ellipse cx="800" cy="240" rx="120" ry="32" fill="#ffffff" stroke="#0b3d91" stroke-width="2"/>
+  <text x="800" y="245" text-anchor="middle" font-size="13">Update Report Status</text>
+
+  <ellipse cx="800" cy="330" rx="120" ry="32" fill="#ffffff" stroke="#0b3d91" stroke-width="2"/>
+  <text x="800" y="335" text-anchor="middle" font-size="13">Receive Real-time Alert</text>
+
+  <ellipse cx="800" cy="420" rx="120" ry="32" fill="#ffffff" stroke="#0b3d91" stroke-width="2"/>
+  <text x="800" y="425" text-anchor="middle" font-size="13">Manage Users &amp; Roles</text>
+
+  <ellipse cx="800" cy="500" rx="120" ry="32" fill="#ffffff" stroke="#0b3d91" stroke-width="2"/>
+  <text x="800" y="505" text-anchor="middle" font-size="13">View Analytics Dashboard</text>
+
+  <ellipse cx="620" cy="590" rx="130" ry="32" fill="#ffffff" stroke="#0b3d91" stroke-width="2"/>
+  <text x="620" y="595" text-anchor="middle" font-size="13">Escalate Case to Police</text>
+
+  <ellipse cx="530" cy="680" rx="120" ry="32" fill="#ffffff" stroke="#0b3d91" stroke-width="2"/>
+  <text x="530" y="685" text-anchor="middle" font-size="13">Track Report Status</text>
+
+  <!-- Actor-usecase associations -->
+  <line x1="150" y1="185" x2="410" y2="140" stroke="#333" stroke-width="1.5"/>
+  <line x1="150" y1="185" x2="400" y2="230" stroke="#333" stroke-width="1.5"/>
+  <line x1="150" y1="185" x2="410" y2="320" stroke="#333" stroke-width="1.5"/>
+  <line x1="150" y1="185" x2="420" y2="405" stroke="#333" stroke-width="1.5"/>
+  <line x1="150" y1="185" x2="410" y2="490" stroke="#333" stroke-width="1.5"/>
+  <line x1="150" y1="185" x2="410" y2="680" stroke="#333" stroke-width="1.5"/>
+
+  <line x1="150" y1="450" x2="400" y2="230" stroke="#333" stroke-width="1.5"/>
+  <line x1="150" y1="450" x2="410" y2="320" stroke="#333" stroke-width="1.5"/>
+  <line x1="150" y1="450" x2="410" y2="490" stroke="#333" stroke-width="1.5"/>
+
+  <line x1="1130" y1="240" x2="920" y2="150" stroke="#333" stroke-width="1.5"/>
+  <line x1="1130" y1="240" x2="920" y2="240" stroke="#333" stroke-width="1.5"/>
+  <line x1="1130" y1="240" x2="920" y2="330" stroke="#333" stroke-width="1.5"/>
+  <line x1="1130" y1="240" x2="750" y2="590" stroke="#333" stroke-width="1.5"/>
+
+  <line x1="1130" y1="540" x2="920" y2="420" stroke="#333" stroke-width="1.5"/>
+  <line x1="1130" y1="540" x2="920" y2="500" stroke="#333" stroke-width="1.5"/>
+  <line x1="1130" y1="540" x2="650" y2="140" stroke="#333" stroke-width="1.5"/>
+
+  <line x1="1130" y1="810" x2="750" y2="590" stroke="#333" stroke-width="1.5"/>
+
+  <!-- include/extend relations -->
+  <line x1="530" y1="262" x2="530" y2="288" stroke="#1f6feb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="545" y="278" font-size="11" fill="#1f6feb" font-style="italic">«extend»</text>
+
+  <line x1="620" y1="490" x2="620" y2="560" stroke="#1f6feb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="630" y="530" font-size="11" fill="#1f6feb" font-style="italic">«include»</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1f6feb"/>
+    </marker>
+  </defs>
+
+  <text x="650" y="925" text-anchor="middle" font-size="12" fill="#666">SEN202 — SIM (Security Incident Mapping) | Use Case Diagram</text>
+</svg>

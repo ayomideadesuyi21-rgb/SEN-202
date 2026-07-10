@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1400" height="820" fill="#ffffff"/>
+  <text x="700" y="40" text-anchor="middle" font-size="26" font-weight="bold" fill="#0b3d91">Ishikawa (Fishbone) Diagram — Underreporting &amp; Slow Response to Campus Security Incidents</text>
+
+  <!-- Spine -->
+  <line x1="150" y1="430" x2="1150" y2="430" stroke="#0b3d91" stroke-width="4"/>
+  <!-- Fish head (effect) -->
+  <polygon points="1150,380 1280,430 1150,480" fill="#0b3d91"/>
+  <text x="1160" y="437" fill="#ffffff" font-size="16" font-weight="bold">EFFECT: Rising, unreported</text>
+  <text x="1160" y="457" fill="#ffffff" font-size="16" font-weight="bold">campus security incidents</text>
+
+  <!-- Category template function replicated manually -->
+  <!-- People (upper left) -->
+  <line x1="300" y1="150" x2="470" y2="415" stroke="#1f6feb" stroke-width="3"/>
+  <text x="230" y="140" font-size="18" font-weight="bold" fill="#1f6feb">PEOPLE</text>
+  <text x="300" y="200" font-size="13" fill="#333">- Fear of retaliation</text>
+  <text x="300" y="222" font-size="13" fill="#333">- Distrust in security personnel</text>
+  <text x="300" y="244" font-size="13" fill="#333">- Low awareness of reporting channels</text>
+  <text x="300" y="266" font-size="13" fill="#333">- Bystander apathy</text>
+
+  <!-- Process (upper mid) -->
+  <line x1="600" y1="150" x2="700" y2="415" stroke="#1f6feb" stroke-width="3"/>
+  <text x="560" y="140" font-size="18" font-weight="bold" fill="#1f6feb">PROCESS</text>
+  <text x="590" y="200" font-size="13" fill="#333">- No standard reporting procedure</text>
+  <text x="590" y="222" font-size="13" fill="#333">- Manual, in-person reporting only</text>
+  <text x="590" y="244" font-size="13" fill="#333">- Slow escalation to police/authorities</text>
+  <text x="590" y="266" font-size="13" fill="#333">- No follow-up or feedback loop</text>
+
+  <!-- Technology (upper right) -->
+  <line x1="900" y1="150" x2="930" y2="415" stroke="#1f6feb" stroke-width="3"/>
+  <text x="870" y="140" font-size="18" font-weight="bold" fill="#1f6feb">TECHNOLOGY</text>
+  <text x="850" y="200" font-size="13" fill="#333">- No centralized reporting app</text>
+  <text x="850" y="222" font-size="13" fill="#333">- No real-time alert/notification system</text>
+  <text x="850" y="244" font-size="13" fill="#333">- No incident location mapping</text>
+  <text x="850" y="266" font-size="13" fill="#333">- No anonymous submission option</text>
+
+  <!-- Environment (lower left) -->
+  <line x1="300" y1="710" x2="470" y2="445" stroke="#1f6feb" stroke-width="3"/>
+  <text x="220" y="740" font-size="18" font-weight="bold" fill="#1f6feb">ENVIRONMENT</text>
+  <text x="270" y="670" font-size="13" fill="#333">- Poorly lit off-campus streets</text>
+  <text x="270" y="648" font-size="13" fill="#333">- Scattered student housing (villas)</text>
+  <text x="270" y="626" font-size="13" fill="#333">- Weak landlord-campus coordination</text>
+  <text x="270" y="604" font-size="13" fill="#333">- High foot traffic, low surveillance</text>
+
+  <!-- Management (lower mid) -->
+  <line x1="600" y1="710" x2="700" y2="445" stroke="#1f6feb" stroke-width="3"/>
+  <text x="555" y="740" font-size="18" font-weight="bold" fill="#1f6feb">MANAGEMENT</text>
+  <text x="580" y="670" font-size="13" fill="#333">- Under-resourced campus security unit</text>
+  <text x="580" y="648" font-size="13" fill="#333">- No data-driven policy decisions</text>
+  <text x="580" y="626" font-size="13" fill="#333">- Weak accountability for response times</text>
+  <text x="580" y="604" font-size="13" fill="#333">- Limited budget for safety infrastructure</text>
+
+  <!-- Materials/Data (lower right) -->
+  <line x1="900" y1="710" x2="930" y2="445" stroke="#1f6feb" stroke-width="3"/>
+  <text x="850" y="740" font-size="18" font-weight="bold" fill="#1f6feb">DATA/MATERIALS</text>
+  <text x="840" y="670" font-size="13" fill="#333">- No historical incident records</text>
+  <text x="840" y="648" font-size="13" fill="#333">- No crime hotspot statistics</text>
+  <text x="840" y="626" font-size="13" fill="#333">- Fragmented reports across WhatsApp/word of mouth</text>
+  <text x="840" y="604" font-size="13" fill="#333">- No evidence (photo/video) attached to reports</text>
+
+  <text x="700" y="800" text-anchor="middle" font-size="13" fill="#666">SEN202 — SIM (Security Incident Mapping) | Root-cause analysis feeding SRS requirements</text>
+</svg>
